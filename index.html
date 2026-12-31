@@ -182,16 +182,12 @@
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="book" aria-labelledby="t-contacto">
-      <div class="book__photo"><img data-asset="consulta" src="./assets/images/amanda-clark-consulta.jpg" alt="Amanda Clark en su escritorio con bata, laptop, cinta métrica y plato de porciones" width="1078" height="784" loading="lazy" decoding="async"></div>
-      <div class="book__box">
-        <h2 id="t-contacto" data-reveal="fade-up">Agenda <span class="u">tu cita</span></h2>
-        <form class="form" data-form data-reveal="fade-up">
-          <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
-          <label>Modalidad<select name="modalidad"><option>Quito</option><option>Guayaquil</option><option>online</option><option>a domicilio</option></select></label>
-          <label class="full">¿Qué te gustaría mejorar? (opcional)<textarea name="mensaje" rows="3"></textarea></label>
-          <button class="btn btn--main full" type="submit"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
-        </form>
+    <section id="contacto" class="section book" aria-labelledby="t-contacto">
+      <div class="container">
+        <div class="book__panel">
+          <div class="book__info">
+            <h2 id="t-contacto" data-reveal="fade-up">Agenda <span class="u">tu cita</span></h2>
+            <p data-reveal="fade-up">Déjame tus datos y seguimos la conversación por WhatsApp.</p>
         <ul class="contact" role="list" data-reveal="fade-up">
           <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-wa"/></svg><a data-sheet-href="whatsapp" href="https://wa.me/593984941750?text=Hola%2C%20Amanda.%20Me%20gustar%C3%ADa%20agendar%20una%20consulta%20nutricional.%20%C2%BFMe%20puedes%20indicar%20los%20horarios%20disponibles%2C%20por%20favor%3F" target="_blank" rel="noopener"><span data-sheet="telefono">098 494 1750</span></a></li>
           <li><svg class="icon " aria-hidden="true"><use href="#i-pin"/></svg><span data-sheet="atencion">Quito / Guayaquil / Online</span></li>
@@ -199,6 +195,16 @@
           <li data-sheet-if="horario" hidden><svg class="icon " aria-hidden="true"><use href="#i-list"/></svg><span data-sheet="horario"></span></li>
           <li><svg class="icon " aria-hidden="true"><use href="#i-ig"/></svg><a data-sheet-href="instagram" href="https://www.instagram.com/nutricionistaamandaclark/" target="_blank" rel="noopener"><span data-sheet="instagram">@nutricionistaamandaclark</span></a></li>
         </ul>
+          </div>
+          <div class="book__form" data-reveal="fade-up">
+        <form class="form" data-form>
+          <label>Nombre<input name="nombre" type="text" autocomplete="name" required></label>
+          <label>¿Dónde prefieres tu cita?<select name="modalidad"><option value="en Quito">Quito</option><option value="en Guayaquil">Guayaquil</option><option value="online">Online</option><option value="a domicilio">A domicilio</option></select></label>
+          <label class="full">¿Qué te gustaría mejorar? (opcional)<textarea name="mensaje" rows="3"></textarea></label>
+          <button class="btn btn--main full" type="submit"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+        </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>

@@ -3,7 +3,6 @@
 export const assets = {
   hero: "./assets/images/amanda-clark-perfil.jpg",
   bowl: "./assets/images/amanda-clark-bowl.jpg",
-  consulta: "./assets/images/amanda-clark-consulta.jpg",
   escritorio: "./assets/images/amanda-clark-escritorio.jpg",
   herramientas: "./assets/images/herramientas.jpg",
   ensalada: "./assets/images/ensalada-atun-aguacate.jpg",
