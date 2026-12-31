@@ -6,24 +6,22 @@ window.SITE_CONFIG = {
   "datos": {
     "telefono": "593984941750",
     "direccion": "",
-    "ciudad": "Quito",
-    "pais": "Ecuador",
     "horario": "",
     "instagram": "nutricionistaamandaclark",
     "facebook": "https://www.facebook.com/nutricionistaclark",
     "tiktok": "https://www.tiktok.com/@amandaareliclarkc",
-    "linkedin": "https://www.linkedin.com/in/nutricionistaamandaclark/"
+    "linkedin": "https://www.linkedin.com/in/nutricionistaamandaclark/",
+    "atencion": "Quito / Guayaquil / Online"
   },
   "tipos": {
     "telefono": "telefono",
     "direccion": "texto",
-    "ciudad": "texto",
-    "pais": "texto",
     "horario": "texto",
     "instagram": "usuario",
     "facebook": "url",
     "tiktok": "url",
-    "linkedin": "url"
+    "linkedin": "url",
+    "atencion": "texto"
   },
   "requeridos": [
     "telefono"

@@ -31,7 +31,9 @@
 .hero__photo img { width: 100%; height: min(36svh, 25rem); object-fit: cover; object-position: 50% 42%; }
 .hero__edge { position: absolute; left: 0; bottom: -2px; width: 100%; height: 3.7rem; }
 .hero__copy { position: relative; padding: .4rem var(--gutter) 3.2rem; }
-.hero .script { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); color: #ffb3c0; }
+.hero__tag { font-size: clamp(1rem, .95rem + .3vw, 1.2rem); font-weight: 500; color: #ffc2cc; }
+.hero__place { display: flex; align-items: center; gap: .5rem; margin-top: .8rem; font-weight: 500; }
+.hero__place .icon { color: var(--color-secondary); }
 .hero h1 { font-size: var(--text-display); margin-top: .9rem; }
 .hero h1 em { font-style: normal; color: var(--color-secondary); }
 .hero__lead { margin-top: 1rem; max-width: 34ch; font-size: var(--text-lg); }
@@ -41,7 +43,6 @@
 /* Títulos */
 .head { display: grid; gap: 1rem; justify-items: center; text-align: center; margin-bottom: var(--space-lg); }
 .head p { max-width: 58ch; color: var(--color-muted); }
-.wave { overflow: visible; width: 5rem; height: .9rem; fill: none; stroke: var(--color-secondary); stroke-width: 3; stroke-linecap: round; }
 .head--row { justify-items: start; text-align: left; }
 
 /* Enfoque */
@@ -126,16 +127,14 @@ a:hover > * > .play, a:hover .play { transform: scale(1.08); }
 .post { display: flex; flex-direction: column; height: 100%; text-decoration: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; transition: box-shadow .25s; }
 .post:hover { box-shadow: var(--shadow-md); }
 .post img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%; }
-.post__body { position: relative; padding: 2rem 1.4rem 1.6rem; }
-.post time { position: absolute; top: -.95rem; left: 1.4rem; background: var(--color-secondary); color: var(--color-deep); font-size: .8rem; font-weight: 600; padding: .25rem .8rem; border-radius: 99px; }
+.post__body { position: relative; padding: 1.4rem 1.4rem 1.6rem; }
 .post p { margin-top: .6rem; font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Cita */
 .book { background: var(--color-soft); display: grid; }
 .book__photo img { width: 100%; height: 100%; max-height: 24rem; object-fit: cover; object-position: 45% 30%; }
 .book__box { padding: 3rem var(--gutter) 3.5rem; }
-.book h2 + .wave { overflow: visible; margin-block: 1rem 1.6rem; }
-.form { display: grid; gap: .9rem; }
+.book h2 + .form { display: grid; gap: .9rem; }
 .form label { display: grid; gap: .35rem; font-size: .875rem; font-weight: 500; color: var(--color-primary); }
 .form input, .form select, .form textarea { width: 100%; min-height: 3.1rem; padding: .7rem 1rem; background: #fff; border: 1px solid #b795b9; border-radius: var(--radius-sm); font-size: 1rem; font-weight: 400; color: var(--color-text); }
 .form textarea { min-height: 6.5rem; resize: vertical; }
@@ -152,3 +151,13 @@ a:hover > * > .play, a:hover .play { transform: scale(1.08); }
 .social a { width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .1); color: #fff; transition: background-color .2s, color .2s; }
 .social a:hover { background: var(--color-secondary); color: var(--color-deep); }
 .site-footer .container > small { font-size: .8125rem; }
+
+/* Subrayado de títulos */
+.u { text-decoration: underline; text-decoration-color: var(--color-secondary); text-decoration-thickness: .09em; text-underline-offset: .16em; text-decoration-skip-ink: none; white-space: nowrap; }
+
+/* WhatsApp flotante */
+.wa-float { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; width: 3.75rem; height: 3.75rem; border-radius: 50%; display: grid; place-items: center; background: #1da851; color: #fff; box-shadow: 0 6px 20px rgb(20 0 24 / .35); transition: background-color .2s, transform .2s; }
+.wa-float:hover { background: #178a43; transform: scale(1.06); }
+.wa-float .icon { width: 2.1rem; height: 2.1rem; }
+@media (max-width: 59.99em) { .site-footer { padding-bottom: 5.5rem; } }
+@media print { .wa-float { display: none; } }

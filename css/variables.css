@@ -2,14 +2,13 @@
 @font-face { font-family: "Poppins"; src: url("../assets/fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("../assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("../assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url("../assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 /* Colores medidos en las piezas de @nutricionistaamandaclark */
 :root {
   --color-bg: #ffffff; --color-text: #35143a; --color-primary: #500758; --color-secondary: #f3657d; --color-accent: #f3657d;
   --color-border: #eddfe9; --color-muted: #6d5570;
   --color-soft: #fdf2f4; --color-deep: #390440; --color-coral-dark: #c22f4c; --color-green: #558b25;
-  --font-display: "League Spartan", "Arial Rounded MT Bold", sans-serif; --font-body: "Poppins", "Segoe UI", sans-serif; --font-mono: ui-monospace, monospace; --font-script: "Caveat", cursive;
+  --font-display: "League Spartan", "Arial Rounded MT Bold", sans-serif; --font-body: "Poppins", "Segoe UI", sans-serif; --font-mono: ui-monospace, monospace;
   --text-xs: .8125rem; --text-sm: .9375rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: clamp(2rem, 1.55rem + 1.9vw, 3rem); --text-display: clamp(2.6rem, 1.85rem + 3.2vw, 4.6rem);
   --leading-tight: 1; --leading-body: 1.65; --tracking-display: -.02em; --tracking-label: 0;
   --space-xs: .5rem; --space-sm: 1rem; --space-md: 1.5rem; --space-lg: 2.5rem; --space-xl: 4rem; --space-2xl: 6rem; --section-y: clamp(4rem, 3rem + 4vw, 6.5rem);

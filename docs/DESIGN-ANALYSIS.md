@@ -3,12 +3,12 @@
 ## Diseño
 - Estructura: referencia "Health Coach" (hero, tres tarjetas, seis servicios, franja con cifras, video + acordeón, videos, cuatro pasos, publicaciones, cita).
 - Colores medidos en sus piezas de Instagram: morado `#500758`, coral `#F3657D`. Formas onduladas de sus publicaciones.
-- Tipografía: League Spartan (títulos, la de sus piezas), Poppins (texto), Caveat (solo su frase). Todas dentro de `assets/fonts/`.
+- Tipografía: League Spartan (títulos, la de sus piezas), Poppins (texto). Todas dentro de `assets/fonts/`.
 
 ## Origen de cada dato
 | Dato | Fuente |
 |---|---|
-| Nombre, teléfono, Quito, Nutrición | Datos entregados por la clienta |
+| Nombre, teléfono, Nutrición | Datos entregados por la clienta |
 | Frase, nutrición clínica, hábitos sostenibles, MSc., Quito, Guayaquil y online | Biografía de Instagram |
 | Licenciada en Nutrición y Dietética | Página de Facebook enlazada en su Linktree |
 | Evaluación antropométrica con InBody y plan personalizado | instagram.com/p/DHmg3XEsMwr |

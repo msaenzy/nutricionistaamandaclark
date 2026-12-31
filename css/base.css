@@ -7,4 +7,3 @@ p { text-wrap: pretty; }
 .section { padding-block: var(--section-y); position: relative; }
 .icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .icon--fill { fill: currentColor; stroke: none; }
-.script { font-family: var(--font-script); font-weight: 700; line-height: 1.05; }
