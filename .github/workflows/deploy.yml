@@ -1,0 +1,70 @@
+# Publica la web sola en GitHub Pages con cada push a main.
+# Una única vez en el repo: Settings → Pages → Source: GitHub Actions.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Revisar que no haya archivos privados
+        run: |
+          malos=$(git ls-files | grep -E '(\.gs|-contacto\.xlsx)$|-panel-privado/' || true)
+          if [ -n "$malos" ]; then echo "::error::Archivos privados en el repo, bórralos y cambia la contraseña del panel: $malos"; exit 1; fi
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Alinea los src de las imágenes con config/assets.js y falla si falta algún archivo
+      - name: Sync and verify assets
+        run: node scripts/sync-assets.mjs
+
+      # Copia todo lo público. Un archivo nuevo en la raíz se publica solo, sin tocar este workflow
+      - name: Armar el sitio
+        run: |
+          cp -r . "$RUNNER_TEMP/sitio"
+          mv "$RUNNER_TEMP/sitio" _site
+          rm -rf _site/.git _site/.github _site/.gitignore _site/.gitattributes _site/docs _site/scripts _site/node_modules
+          find _site -name '*.md' -delete
+          touch _site/.nojekyll
+
+      # Evita que el navegador muestre CSS/JS viejo: agrega ?v=<commit> en cada publicación
+      - name: Evitar caché
+        run: |
+          find _site -name '*.html' -exec sed -i -E "s#((href|src)=\"[^\":?]+\.(css|js))(\?v=[^\"]*)?\"#\1?v=${GITHUB_SHA::8}\"#g" {} +
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Comprobar que la web abre
+        run: curl -fsSL --retry 8 --retry-delay 10 --retry-all-errors -o /dev/null "${{ steps.deployment.outputs.page_url }}" && echo "Publicada en ${{ steps.deployment.outputs.page_url }}"

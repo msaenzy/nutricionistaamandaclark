@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FDF2F4">
+  <title>Panel web · Amanda Clark</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap">
+  <style>
+    :root {
+      --primario: #500758; --sobre-primario: #FFFFFF; --fondo: #FDF2F4; --superficie: #FFFFFF; --texto: #35143A;
+      --suave: color-mix(in srgb, var(--texto) 68%, var(--fondo)); --linea: color-mix(in srgb, var(--texto) 18%, var(--fondo));
+      --error: #b3261e; --titulo: 'League Spartan', sans-serif; --cuerpo: 'Poppins', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100svh; background: var(--fondo); color: var(--texto); font: 1rem/1.5 var(--cuerpo); }
+    h1, h2 { margin: 0; font-family: var(--titulo); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; }
+    p { margin: 0; }
+    .suave { color: var(--suave); font-size: .92rem; }
+    button { font: 600 1rem var(--cuerpo); min-height: 2.75rem; padding: .5rem 1.15rem; border-radius: .6rem; border: 1px solid transparent; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: progress; }
+    .principal { background: var(--primario); color: var(--sobre-primario); }
+    .simple { background: transparent; color: inherit; border-color: var(--linea); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+    label { display: block; font-weight: 600; margin-bottom: .3rem; }
+    input { width: 100%; min-height: 2.9rem; padding: .55rem .8rem; font: 400 1rem var(--cuerpo); color: var(--texto); background: var(--superficie); border: 1px solid color-mix(in srgb, var(--texto) 45%, var(--fondo)); border-radius: .6rem; }
+    .campo .ayuda { margin-top: .3rem; }
+    .campo.cambiado input { border-color: var(--primario); box-shadow: 0 0 0 1px var(--primario); }
+    .campo.mal input { border-color: var(--error); }
+    .err { color: var(--error); font-weight: 600; font-size: .92rem; }
+    .err:empty { display: none; }
+    #entrar { min-height: 100svh; display: grid; place-items: center; padding: 1.25rem; }
+    #entrar form { width: min(100%, 23rem); display: grid; gap: 1.1rem; }
+    header { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; padding: max(1rem, env(safe-area-inset-top)) 1.25rem 1rem; border-bottom: 1px solid var(--linea); }
+    header nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    header nav a, header nav button { min-height: 2.75rem; padding: .5rem .7rem; font-size: .95rem; display: inline-flex; align-items: center; }
+    main { width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding: 1.75rem 0 8rem; display: grid; gap: 2.25rem; }
+    .grupo { display: grid; gap: 1.1rem; }
+    .campos { display: grid; gap: 1.1rem 1.25rem; }
+    @media (min-width: 40em) { .campos { grid-template-columns: 1fr 1fr; } }
+    #barra { position: fixed; inset: auto 0 0; display: flex; gap: .6rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; padding: .8rem 1.25rem max(.8rem, env(safe-area-inset-bottom)); background: var(--superficie); border-top: 1px solid var(--linea); }
+    #barra p { margin-right: auto; font-weight: 600; }
+    @media (max-width: 39.99em) { #barra p { flex-basis: 100%; } #barra button { flex: 1; } }
+    #aviso { position: fixed; top: max(1rem, env(safe-area-inset-top)); left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 2rem); padding: .7rem 1.1rem; border-radius: .6rem; background: var(--texto); color: var(--fondo); font-weight: 600; z-index: 5; }
+    dialog { width: min(100% - 2rem, 24rem); padding: 1.5rem; border: 1px solid var(--linea); border-radius: .9rem; background: var(--superficie); color: var(--texto); }
+    dialog::backdrop { background: rgb(0 0 0 / .5); }
+    dialog form { display: grid; gap: 1rem; }
+    .fila { display: flex; gap: .6rem; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <section id="entrar">
+    <form id="fEntrar">
+      <div><h1>Amanda Clark</h1><p class="suave">Entra para editar los datos de contacto de tu página web.</p></div>
+      <div><label for="usuario">Usuario</label><input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required></div>
+      <p class="err" id="errEntrar" role="alert"></p>
+      <button class="principal">Entrar</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Amanda Clark</h1>
+      <nav aria-label="Panel">
+        <a href="./" target="_blank" rel="noopener">Ver mi web</a>
+        <button class="simple" type="button" id="bClave">Cambiar contraseña</button>
+        <button class="simple" type="button" id="bSalir">Salir</button>
+      </nav>
+    </header>
+    <main id="grupos"></main>
+    <div id="barra" hidden>
+      <p id="cuenta"></p>
+      <button class="simple" type="button" id="bDescartar">Descartar</button>
+      <button class="principal" type="button" id="bGuardar">Guardar cambios</button>
+    </div>
+  </div>
+
+  <dialog id="dClave" aria-labelledby="tClave">
+    <form id="fClave">
+      <h2 id="tClave">Cambiar contraseña</h2>
+      <div><label for="cActual">Contraseña actual</label><input id="cActual" type="password" autocomplete="current-password" required></div>
+      <div><label for="cNueva">Contraseña nueva</label><input id="cNueva" type="password" autocomplete="new-password" minlength="8" required><p class="suave">Mínimo 8 caracteres, con letras y números.</p></div>
+      <p class="err" id="errClave" role="alert"></p>
+      <div class="fila"><button class="simple" type="button" id="bCerrar">Cancelar</button><button class="principal">Cambiar contraseña</button></div>
+    </form>
+  </dialog>
+  <div id="aviso" role="status" hidden></div>
+
+  <script src="./js/site-config.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const C = window.SITE_CONFIG || {};
+    const $ = (id) => document.getElementById(id);
+    const KEY = "panel-sesion:" + C.id;
+    const guardada = { get() { try { return sessionStorage.getItem(KEY); } catch { return null; } }, set(v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch { /* sin almacenamiento */ } } };
+    let token = guardada.get(), campos = [];
+
+    async function api(accion, ...args) {
+      if (!C.api) throw { error: "El panel aún no está conectado: falta pegar la URL /exec en site-config.js." };
+      let j;
+      try {
+        // Sin cabeceras propias: así el navegador no hace "preflight" y Apps Script responde también en celular
+        const r = await fetch(C.api, { method: "POST", body: JSON.stringify({ accion, args }), credentials: "omit", cache: "no-store" });
+        const t = await r.text();
+        try { j = JSON.parse(t); } catch { console.error('[Panel] Google no devolvió datos: revisa que el acceso sea "Cualquier persona" y que la URL /exec sea la vigente.'); throw 0; }
+      } catch {
+        throw { error: navigator.onLine ? "No se pudo conectar. Inténtalo de nuevo en un momento." : "No tienes internet. Conéctate e inténtalo de nuevo." };
+      }
+      if (j.ok) return j;
+      if (j.codigo === "SESION") { ver(false); $("errEntrar").textContent = j.error; }
+      throw j;
+    }
+
+    let reloj;
+    function aviso(t) { $("aviso").textContent = t; $("aviso").hidden = false; clearTimeout(reloj); reloj = setTimeout(() => ($("aviso").hidden = true), 4500); }
+    async function ocupado(b, t, fn) { const antes = b.textContent; b.disabled = true; b.textContent = t; try { return await fn(); } finally { b.disabled = false; b.textContent = antes; } }
+    function ver(dentro) { $("entrar").hidden = dentro; $("app").hidden = !dentro; if (!dentro) { token = null; guardada.set(null); campos = []; $("dClave").close(); $("barra").hidden = true; } }
+
+    const visible = (v) => { const m = String(v).match(/^593(9\d|\d)(\d{3})(\d{4})$/); return m ? `0${m[1]} ${m[2]} ${m[3]}` : v ? "+" + v : ""; };
+    const mostrado = (c) => (c.tipo === "telefono" && /^\d{10,15}$/.test(c.valor) ? visible(c.valor) : c.valor);
+    const TIPOS = { telefono: "tel", email: "email", url: "url" };
+
+    function pintar(lista) {
+      campos = lista;
+      const main = $("grupos"); main.textContent = "";
+      [...new Set(campos.map((c) => c.grupo))].forEach((g, i) => {
+        const s = document.createElement("section"); s.className = "grupo"; s.setAttribute("aria-labelledby", "g" + i);
+        const h = document.createElement("h2"); h.id = "g" + i; h.textContent = g;
+        const caja = document.createElement("div"); caja.className = "campos";
+        campos.filter((c) => c.grupo === g).forEach((c) => {
+          const d = document.createElement("div"); d.className = "campo"; d.dataset.clave = c.clave;
+          const l = document.createElement("label"); l.htmlFor = "f_" + c.clave; l.textContent = c.dato + (c.requerido ? "" : " (opcional)");
+          const inp = document.createElement("input"); inp.id = "f_" + c.clave; inp.value = mostrado(c); inp.inputMode = TIPOS[c.tipo] || "text"; inp.maxLength = 300; inp.autocomplete = "off";
+          inp.setAttribute("aria-describedby", "a_" + c.clave + " e_" + c.clave);
+          const a = document.createElement("p"); a.className = "suave ayuda"; a.id = "a_" + c.clave; a.textContent = c.ayuda;
+          const e = document.createElement("p"); e.className = "err"; e.id = "e_" + c.clave;
+          inp.addEventListener("input", () => { d.classList.remove("mal"); e.textContent = ""; contar(); });
+          d.append(l, inp, a, e); caja.append(d);
+        });
+        s.append(h, caja); main.append(s);
+      });
+      contar();
+    }
+    const cambios = () => campos.filter((c) => $("f_" + c.clave).value.trim() !== mostrado(c)).map((c) => ({ clave: c.clave, valor: $("f_" + c.clave).value }));
+    function contar() {
+      const l = cambios(), claves = l.map((c) => c.clave);
+      document.querySelectorAll(".campo").forEach((d) => d.classList.toggle("cambiado", claves.includes(d.dataset.clave)));
+      $("barra").hidden = !l.length;
+      $("cuenta").textContent = l.length === 1 ? "1 cambio sin guardar" : l.length + " cambios sin guardar";
+    }
+
+    $("fEntrar").addEventListener("submit", (ev) => {
+      ev.preventDefault(); $("errEntrar").textContent = "";
+      ocupado(ev.submitter || ev.target.querySelector("button"), "Entrando…", async () => {
+        try {
+          const r = await api("login", $("usuario").value, $("clave").value);
+          token = r.token; guardada.set(token); $("clave").value = ""; ver(true); pintar(r.campos);
+        } catch (e) { $("errEntrar").textContent = e.error; }
+      });
+    });
+    $("bGuardar").addEventListener("click", (ev) => ocupado(ev.currentTarget, "Guardando…", async () => {
+      try {
+        const r = await api("guardar", token, cambios());
+        pintar(r.campos); aviso("Cambios guardados. Tu web los mostrará en un minuto.");
+      } catch (e) {
+        (e.errores || []).forEach((x) => { const d = document.querySelector(`[data-clave="${x.clave}"]`); if (d) { d.classList.add("mal"); $("e_" + x.clave).textContent = x.error; } });
+        const p = document.querySelector(".mal input"); if (p) p.focus();
+        aviso(e.error);
+      }
+    }));
+    $("bDescartar").addEventListener("click", () => pintar(campos));
+    $("bSalir").addEventListener("click", () => {
+      if (cambios().length && !confirm("Tienes cambios sin guardar. ¿Salir sin guardarlos?")) return;
+      api("salir", token).catch(() => {}); ver(false);
+    });
+    $("bClave").addEventListener("click", () => { $("fClave").reset(); $("errClave").textContent = ""; $("dClave").showModal(); });
+    $("bCerrar").addEventListener("click", () => $("dClave").close());
+    $("fClave").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      ocupado(ev.submitter, "Cambiando…", async () => {
+        try { await api("contrasena", token, $("cActual").value, $("cNueva").value); $("dClave").close(); aviso("Contraseña cambiada."); }
+        catch (e) { $("errClave").textContent = e.error; }
+      });
+    });
+    addEventListener("beforeunload", (e) => { if (token && campos.length && cambios().length) e.preventDefault(); });
+
+    if (token) api("leer", token).then((r) => { ver(true); pintar(r.campos); }).catch((e) => { if (e.codigo !== "SESION") $("errEntrar").textContent = e.error; });
+  })();
+  </script>
+</body>
+</html>

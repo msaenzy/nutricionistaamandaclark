@@ -1,0 +1,47 @@
+/* motion.css — animaciones de scroll en ambos sentidos (ver animations.js).
+   Ajusta --dur-reveal, --reveal-distance y --ease-out en las variables del sitio.
+   El contenido solo se oculta bajo html.js: sin JavaScript todo se ve. */
+.js [data-reveal] { opacity: 0; --d: var(--reveal-distance, 28px); }
+.js [data-reveal="fade-up"]    { transform: translate3d(0, var(--d), 0); }
+.js [data-reveal="fade-down"]  { transform: translate3d(0, calc(var(--d) * -1), 0); }
+.js [data-reveal="fade-left"]  { transform: translate3d(var(--d), 0, 0); }
+.js [data-reveal="fade-right"] { transform: translate3d(calc(var(--d) * -1), 0, 0); }
+.js [data-reveal="scale"]      { transform: scale(.95); }
+.js [data-reveal="image"]      { opacity: 1; clip-path: inset(0 0 100% 0); }
+.js [data-reveal="image-x"]    { opacity: 1; clip-path: inset(0 100% 0 0); }
+.js [data-reveal="text"]       { clip-path: inset(0 0 100% 0); transform: translate3d(0, 40%, 0); }
+
+/* Al subir: el bloque entra desde arriba */
+.js [data-reveal].from-top { --reveal-delay: var(--reveal-delay-up, 0ms) !important; }
+.js [data-reveal="fade-up"].from-top   { transform: translate3d(0, calc(var(--d) * -1), 0); }
+.js [data-reveal="fade-down"].from-top { transform: translate3d(0, var(--d), 0); }
+.js [data-reveal="image"].from-top     { clip-path: inset(100% 0 0 0); }
+.js [data-reveal="image-x"].from-top   { clip-path: inset(0 0 0 100%); }
+.js [data-reveal="text"].from-top      { clip-path: inset(100% 0 0 0); transform: translate3d(0, -40%, 0); }
+
+/* La transición vive solo en el estado visible: el reinicio ocurre fuera de pantalla y no se nota */
+.js [data-reveal].is-visible {
+  opacity: 1; transform: none; clip-path: inset(0);
+  transition: opacity var(--dur-reveal, .8s) var(--ease-out, cubic-bezier(.2, .7, .2, 1)) var(--reveal-delay, 0ms),
+              transform var(--dur-reveal, .8s) var(--ease-out, cubic-bezier(.2, .7, .2, 1)) var(--reveal-delay, 0ms),
+              clip-path calc(var(--dur-reveal, .8s) * 1.2) var(--ease-out, cubic-bezier(.2, .7, .2, 1)) var(--reveal-delay, 0ms);
+}
+/* Sombras y contornos no se recortan en las variantes sin cortina */
+.js [data-reveal]:not([data-reveal^="image"]):not([data-reveal="text"]).is-visible { clip-path: none; }
+/* Las entradas laterales no crean scroll horizontal en celular */
+.js main, .js footer { overflow-x: clip; }
+
+/* Header: se oculta al bajar y reaparece al subir */
+[data-header] { transition: transform var(--dur-nav, .35s) var(--ease-out, cubic-bezier(.2, .7, .2, 1)); }
+[data-header].is-hidden { transform: translateY(-100%); }
+html.menu-open { overflow: hidden; }
+
+/* Todo visible: capturas de página completa e impresión */
+.reveal-all [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+@media print { .js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  [data-header].is-hidden { transform: none; }
+  [data-parallax] { transform: none !important; }
+}

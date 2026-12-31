@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+node_modules/
+_site/
+*.log
+
+# Panel de contacto: archivos privados
+*-panel-privado/
+*-contacto.xlsx
+Codigo.gs
