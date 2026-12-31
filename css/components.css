@@ -1,6 +1,7 @@
 /* Botones */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .7rem 1.7rem; border-radius: 99px; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
 .btn:active { transform: scale(.98); }
+.btn .icon--fill { width: 1.3rem; height: 1.3rem; }
 .btn--main { background: var(--color-secondary); color: var(--color-deep); }
 .btn--main:hover { background: #ff8599; }
 .btn--ghost { border-color: #fff; color: #fff; }
@@ -155,8 +156,8 @@ a:hover > * > .play, a:hover .play { transform: scale(1.08); }
 .u { text-decoration: underline; text-decoration-color: var(--color-secondary); text-decoration-thickness: .09em; text-underline-offset: .16em; text-decoration-skip-ink: none; white-space: nowrap; }
 
 /* WhatsApp flotante */
-.wa-float { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; width: 3.75rem; height: 3.75rem; border-radius: 50%; display: grid; place-items: center; background: #1da851; color: #fff; box-shadow: 0 6px 20px rgb(20 0 24 / .35); transition: background-color .2s, transform .2s; }
-.wa-float:hover { background: #178a43; transform: scale(1.06); }
-.wa-float .icon { width: 2.1rem; height: 2.1rem; }
+.wa-float { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 40; width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 4px 14px rgb(20 0 24 / .22); transition: background-color .2s, box-shadow .2s; }
+.wa-float:hover { background: #1fbd5a; box-shadow: 0 8px 22px rgb(20 0 24 / .28); }
+.wa-float .icon { width: 1.9rem; height: 1.9rem; }
 @media (max-width: 59.99em) { .site-footer { padding-bottom: 5.5rem; } }
 @media print { .wa-float { display: none; } }
