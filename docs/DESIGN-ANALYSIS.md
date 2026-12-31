@@ -20,4 +20,4 @@
 ## Pendiente
 - MISSING ASSET: fotos originales (las actuales son capturas de Instagram). Se cambian en `config/assets.js`.
 - Dirección del consultorio y horario: vacíos. Al llenarlos en el panel aparecen solos en Contacto.
-- El ícono de aguacate es provisional: reemplazar por su logo si lo tiene (`assets/icons/favicon.svg`).
+- Logo: foto de Amanda en círculo (`assets/images/amanda-clark-logo.jpg`). Portada: su foto de perfil de Instagram.

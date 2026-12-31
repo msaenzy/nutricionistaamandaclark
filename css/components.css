@@ -11,7 +11,8 @@
 /* Encabezado */
 .site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-h); display: flex; align-items: center; gap: var(--space-sm); justify-content: space-between; padding-inline: var(--gutter); background: var(--color-deep); color: #fff; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; min-height: 2.75rem; }
-.brand img { width: 2.4rem; height: 2.4rem; }
+.brand img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-secondary); }
+.site-footer .brand img { width: 4rem; height: 4rem; }
 .brand strong { display: block; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
 .brand small { text-align: left; display: block; font-size: .8rem; line-height: 1.2; color: #ffb3c0; }
 .site-header__toggle { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 50%; margin-left: auto; order: 3; }
@@ -28,7 +29,7 @@
 /* Inicio */
 .hero { position: relative; background: var(--color-primary); color: #fff; overflow: hidden; }
 .hero__photo { position: relative; }
-.hero__photo img { width: 100%; height: min(36svh, 25rem); object-fit: cover; object-position: 50% 42%; }
+.hero__photo img { width: 100%; height: min(36svh, 25rem); object-fit: cover; object-position: 50% 12%; }
 .hero__edge { position: absolute; left: 0; bottom: -2px; width: 100%; height: 3.7rem; }
 .hero__copy { position: relative; padding: .4rem var(--gutter) 3.2rem; }
 .hero__tag { font-size: clamp(1rem, .95rem + .3vw, 1.2rem); font-weight: 500; color: #ffc2cc; }
@@ -134,7 +135,8 @@ a:hover > * > .play, a:hover .play { transform: scale(1.08); }
 .book { background: var(--color-soft); display: grid; }
 .book__photo img { width: 100%; height: 100%; max-height: 24rem; object-fit: cover; object-position: 45% 30%; }
 .book__box { padding: 3rem var(--gutter) 3.5rem; }
-.book h2 + .form { display: grid; gap: .9rem; }
+.book h2 { margin-bottom: 1.8rem; }
+.form { display: grid; gap: .9rem; }
 .form label { display: grid; gap: .35rem; font-size: .875rem; font-weight: 500; color: var(--color-primary); }
 .form input, .form select, .form textarea { width: 100%; min-height: 3.1rem; padding: .7rem 1rem; background: #fff; border: 1px solid #b795b9; border-radius: var(--radius-sm); font-size: 1rem; font-weight: 400; color: var(--color-text); }
 .form textarea { min-height: 6.5rem; resize: vertical; }
