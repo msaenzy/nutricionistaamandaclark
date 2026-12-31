@@ -1,19 +1,8 @@
-// main.js — punto de entrada. Hidrata imágenes desde config/assets.js e inicia navegación y animaciones.
-import { assets } from "../config/assets.js";
+// main.js — punto de entrada. Inicia navegación y animaciones.
+// Las imágenes van en el HTML (scripts/sync-assets.mjs las copia desde config/assets.js al publicar): así no queda una foto vieja en caché.
 import { initNavigation } from "./navigation.js";
 import { initAnimations } from "./animations.js";
 import "./landing.js";
-
-// <html data-base="./"> en la raíz, "../" en pages/*.html
-const base = document.documentElement.dataset.base || "./";
-const lookup = (key) => key.split(".").reduce((o, k) => (o == null ? o : o[k]), assets);
-
-document.querySelectorAll("[data-asset]").forEach((el) => {
-  const path = lookup(el.dataset.asset);
-  if (typeof path !== "string") { console.warn(`[assets] clave no encontrada: ${el.dataset.asset}`); return; }
-  const url = base === "./" ? path : path.replace(/^\.\//, base);
-  if (el.getAttribute("src") !== url) el.setAttribute("src", url);
-});
 
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
