@@ -11,8 +11,6 @@
 /* Encabezado */
 .site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-h); display: flex; align-items: center; gap: var(--space-sm); justify-content: space-between; padding-inline: var(--gutter); background: var(--color-deep); color: #fff; }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; min-height: 2.75rem; }
-.brand img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-secondary); }
-.site-footer .brand img { width: 4rem; height: 4rem; }
 .brand strong { display: block; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
 .brand small { text-align: left; display: block; font-size: .8rem; line-height: 1.2; color: #ffb3c0; }
 .site-header__toggle { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 50%; margin-left: auto; order: 3; }
@@ -64,17 +62,18 @@
 
 /* Sobre Amanda */
 .about { background: var(--color-primary); color: #fff; overflow: hidden; }
-.about__blob { position: absolute; width: 44rem; right: -14rem; top: -12rem; fill: #640c6e; }
-.about__grid { position: relative; display: grid; gap: var(--space-lg); }
-.about__photo { justify-self: center; width: min(19rem, 82%); position: relative; }
-.about__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; border-radius: 12rem 12rem var(--radius-lg) var(--radius-lg); }
+.about__wrap { display: grid; gap: var(--space-lg); justify-items: center; }
+.about__intro { text-align: center; display: grid; gap: 1rem; justify-items: center; }
+.about__intro p { max-width: 50ch; color: #f3e3f4; }
+.about__row { display: grid; gap: 1.8rem; justify-items: center; }
+.about__photo { width: 10.5rem; }
+.about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-md); }
+.about__creds { display: grid; gap: .7rem; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 1.6rem; }
+.stats li { background: rgb(35 0 41 / .38); border-radius: var(--radius-md); padding: 1.1rem .8rem; text-align: center; font-size: var(--text-sm); line-height: 1.35; }
 .about h2 { color: #fff; }
-.about__text p { margin-top: 1rem; max-width: 52ch; }
-.about__creds { margin-top: 1.4rem; display: grid; gap: .7rem; }
 .about__creds li { display: flex; gap: .7rem; align-items: flex-start; font-weight: 500; }
 .about__creds .icon { color: var(--color-secondary); margin-top: .1rem; }
-.stats { display: grid; gap: .8rem; margin-top: 2rem; grid-template-columns: repeat(3, 1fr); }
-.stats li { background: rgb(35 0 41 / .38); border-radius: var(--radius-md); padding: 1.2rem .5rem; text-align: center; font-size: var(--text-xs); line-height: 1.35; }
 .stats b { display: block; font-family: var(--font-display); font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); font-weight: 600; line-height: 1.1; color: #ff8b9e; }
 
 /* Video y preguntas */

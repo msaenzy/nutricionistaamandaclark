@@ -20,4 +20,4 @@
 ## Pendiente
 - MISSING ASSET: fotos originales (las actuales son capturas de Instagram). Se cambian en `config/assets.js`.
 - Dirección del consultorio y horario: vacíos. Al llenarlos en el panel aparecen solos en Contacto.
-- Logo: foto de Amanda en círculo (`assets/images/amanda-clark-logo.jpg`). Portada: su foto de perfil de Instagram.
+- Sin logo: solo el nombre en texto. Portada: su foto de perfil de Instagram.

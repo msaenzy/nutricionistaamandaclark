@@ -44,7 +44,7 @@
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="site-header" data-header data-nav-breakpoint="960">
-    <a class="brand" href="#inicio" aria-label="Amanda Clark, nutricionista. Ir al inicio"><img data-asset="logo" src="./assets/images/amanda-clark-logo.jpg" alt="" width="192" height="192" decoding="async"><span><strong>Amanda Clark</strong><small>Nutricionista</small></span></a>
+    <a class="brand" href="#inicio" aria-label="Amanda Clark, nutricionista. Ir al inicio"><span><strong>Amanda Clark</strong><small>Nutricionista</small></span></a>
     <nav aria-label="Principal">
       <ul id="nav-menu" class="site-header__menu" data-nav-menu role="list">
         <li><a href="#servicios">Servicios</a></li>
@@ -101,21 +101,23 @@
 
     <!-- SOBRE MÍ -->
     <section id="sobre" class="section about" aria-labelledby="t-sobre">
-      <svg class="about__blob" viewBox="0 0 600 600" aria-hidden="true"><path d="M470 90c90 70 120 190 80 290s-150 180-270 170S60 450 50 330 110 90 220 50s170-20 250 40z"/></svg>
-      <div class="container about__grid">
-        <div class="about__photo" data-reveal="fade-right"><img data-asset="bowl" src="./assets/images/amanda-clark-bowl.jpg" alt="Amanda Clark sonríe con un bowl de pollo, quinua y vegetales y un aguacate en la mano" width="624" height="832" loading="lazy" decoding="async"></div>
-        <div class="about__text">
+      <div class="container about__wrap">
+        <div class="about__intro">
           <h2 id="t-sobre" data-reveal="fade-up">Más que hablar de comida, acompaño procesos</h2>
           <p data-reveal="fade-up">Mi parte favorita es ver cómo la alimentación deja de sentirse como una obligación y empieza a formar parte de tu vida.</p>
-          <ul class="about__creds" role="list" data-reveal="fade-up">
-            <li><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg>Máster en Nutrición de Precisión y Epidemiología</li>
-            <li><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg>Licenciada en Nutrición y Dietética</li>
-          </ul>
-          <ul class="stats" role="list" data-reveal-group="scale" data-stagger="90">
-            <li><b>3.000+</b>seguidores en Instagram</li>
-            <li><b>290+</b>publicaciones</li>
-            <li><b>2</b>ciudades, además de online</li>
-          </ul>
+        </div>
+        <div class="about__row">
+          <div class="about__photo" data-reveal="fade-up"><img data-asset="bowl" src="./assets/images/amanda-clark-bowl.jpg" alt="Amanda Clark sonríe con un bowl de pollo, quinua y vegetales y un aguacate en la mano" width="624" height="832" loading="lazy" decoding="async"></div>
+          <div>
+            <ul class="about__creds" role="list" data-reveal="fade-up">
+              <li><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg>Máster en Nutrición de Precisión y Epidemiología</li>
+              <li><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg>Licenciada en Nutrición y Dietética</li>
+            </ul>
+            <ul class="stats" role="list" data-reveal-group="fade-up" data-stagger="90">
+              <li><b>3.000+</b>seguidores en Instagram</li>
+              <li><b>290+</b>publicaciones</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -205,7 +207,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <a class="brand" href="#inicio" aria-label="Volver al inicio"><img data-asset="logo" src="./assets/images/amanda-clark-logo.jpg" alt="" width="192" height="192" decoding="async"><span><strong>Amanda Clark</strong><small>Nutricionista</small></span></a>
+      <a class="brand" href="#inicio" aria-label="Volver al inicio"><span><strong>Amanda Clark</strong><small>Nutricionista</small></span></a>
       <div class="social">
         <a data-sheet-href="instagram" href="https://www.instagram.com/nutricionistaamandaclark/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon " aria-hidden="true"><use href="#i-ig"/></svg></a>
         <a data-sheet-href="facebook" href="https://www.facebook.com/nutricionistaclark" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-fb"/></svg></a>

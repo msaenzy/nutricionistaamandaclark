@@ -2,7 +2,6 @@
 // Fotos: publicaciones y videos de @nutricionistaamandaclark (capturas). Reemplazar por originales cuando existan.
 export const assets = {
   hero: "./assets/images/amanda-clark-perfil.jpg",
-  logo: "./assets/images/amanda-clark-logo.jpg",
   bowl: "./assets/images/amanda-clark-bowl.jpg",
   consulta: "./assets/images/amanda-clark-consulta.jpg",
   escritorio: "./assets/images/amanda-clark-escritorio.jpg",
